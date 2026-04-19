@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Wanna Make It</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- The single canvas for both game and editor -->
+    <canvas id="gameCanvas" width="800" height="500"></canvas>
+
+    <!-- Title screen overlay -->
+    <div id="titleScreen" class="screen active">
+      <h1 class="title">I Wanna Make It</h1>
+      <p class="subtitle">A precision platformer &mdash; with a level editor</p>
+      <div class="menu">
+        <button class="btn primary" data-action="play-base">Play Base Level</button>
+        <button class="btn" data-action="open-editor">Open Editor</button>
+        <button class="btn" data-action="browse-levels">Browse Levels</button>
+      </div>
+      <p class="hint">Press <kbd>Enter</kbd> to play</p>
+    </div>
+
+    <!-- HUD during gameplay -->
+    <div id="gameHud" class="hud screen">
+      <div class="hud-left"><span id="hudLevelName">Level</span></div>
+      <div class="hud-right">
+        <span>Deaths: <span id="hudDeaths">000</span></span>
+        <span>Time: <span id="hudTime">00:00</span></span>
+      </div>
+      <div class="hud-bottom-right">
+        <button class="btn small" id="hudEditBtn">Edit</button>
+        <button class="btn small" id="hudMenuBtn">Menu</button>
+      </div>
+    </div>
+
+    <!-- Level Clear screen -->
+    <div id="clearScreen" class="screen">
+      <h2>Level Clear!</h2>
+      <div class="clear-stats">
+        <p>Time: <span id="clearTime">00:00</span></p>
+        <p>Deaths: <span id="clearDeaths">0</span></p>
+      </div>
+      <div class="menu">
+        <button class="btn primary" data-action="play-again">Play Again</button>
+        <button class="btn" data-action="go-editor">Go to Editor</button>
+        <button class="btn" data-action="go-title">Main Menu</button>
+      </div>
+    </div>
+
+    <!-- Editor UI overlay -->
+    <div id="editorUI" class="screen editor">
+      <div class="editor-toolbar">
+        <button class="btn small" data-ed="new">New</button>
+        <button class="btn small" data-ed="save">Save</button>
+        <button class="btn small" data-ed="load">Load</button>
+        <button class="btn small primary" data-ed="play">Play Level</button>
+        <button class="btn small" data-ed="upload">Upload</button>
+        <span class="toolbar-sep"></span>
+        <label>Name: <input type="text" id="edName" value="My Level" /></label>
+        <label>Author: <input type="text" id="edAuthor" value="Anon" /></label>
+        <span class="toolbar-sep"></span>
+        <button class="btn small" data-ed="menu">Back</button>
+      </div>
+      <div class="editor-main">
+        <div class="editor-sidebar">
+          <div class="palette-title">Palette</div>
+          <div id="edPalette" class="palette"></div>
+          <div class="palette-title">Tools</div>
+          <div id="edTools" class="tools"></div>
+          <div class="palette-title">Properties</div>
+          <div id="edProps" class="props">
+            <p class="muted">Select an entity to edit its properties.</p>
+          </div>
+          <div class="palette-title">Shortcuts</div>
+          <div class="shortcuts muted">
+            <div>1-9: tiles | 0: eraser</div>
+            <div>S: spawn | G: goal</div>
+            <div>Space+drag: pan</div>
+            <div>Wheel: zoom</div>
+            <div>Ctrl+Z / Ctrl+Y</div>
+          </div>
+        </div>
+      </div>
+      <input type="file" id="edFileInput" accept="application/json" hidden />
+    </div>
+
+    <!-- Browse Levels overlay -->
+    <div id="browseScreen" class="screen">
+      <div class="browse-header">
+        <h2>Browse Levels</h2>
+        <button class="btn small" data-action="go-title">Back</button>
+      </div>
+      <div id="browseList" class="browse-list">
+        <p class="muted">Loading...</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/game/main.js"></script>
+</body>
+</html>

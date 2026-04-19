@@ -1,0 +1,365 @@
+/* I Wanna Make It - styles */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: #0d0d14;
+  color: #e6e6f0;
+  font-family: 'Courier New', monospace;
+  overflow: hidden;
+}
+
+#app {
+  position: relative;
+  width: 800px;
+  height: 500px;
+  margin: 20px auto;
+  background: #0d0d14;
+  border: 1px solid #2d2d44;
+  box-shadow: 0 0 40px rgba(124, 106, 247, 0.15);
+}
+
+#gameCanvas {
+  display: block;
+  width: 800px;
+  height: 500px;
+  background: #0d0d14;
+  image-rendering: pixelated;
+  cursor: default;
+}
+
+/* --- Screen base --- */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  color: #e6e6f0;
+}
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Title screen --- */
+#titleScreen {
+  background: rgba(13, 13, 20, 0.5);
+  pointer-events: auto;
+  text-align: center;
+  gap: 16px;
+}
+.title {
+  font-size: 48px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #ffffff;
+  text-shadow:
+    0 0 12px rgba(124, 106, 247, 0.85),
+    0 0 24px rgba(124, 106, 247, 0.35);
+}
+.subtitle {
+  color: #a0a0c0;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+.hint {
+  color: #6b6b8a;
+  font-size: 12px;
+  margin-top: 20px;
+}
+kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid #4a4a6a;
+  border-radius: 3px;
+  background: #1a1a28;
+  color: #d0d0e0;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+/* --- Buttons --- */
+.btn {
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  padding: 10px 22px;
+  background: rgba(30, 30, 48, 0.85);
+  color: #e6e6f0;
+  border: 1px solid #3d3d5a;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.1s;
+  min-width: 180px;
+}
+.btn:hover {
+  background: #3a3a5a;
+  border-color: #7c6af7;
+  color: #ffffff;
+}
+.btn.primary {
+  background: #4a3fa8;
+  border-color: #7c6af7;
+  color: #ffffff;
+}
+.btn.primary:hover {
+  background: #5a4fc8;
+  box-shadow: 0 0 12px rgba(124, 106, 247, 0.5);
+}
+.btn.small {
+  padding: 6px 12px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+/* --- HUD --- */
+#gameHud {
+  background: transparent;
+  pointer-events: none;
+}
+#gameHud.active {
+  display: block;
+}
+.hud-left {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  padding: 4px 10px;
+  background: rgba(13, 13, 20, 0.85);
+  border: 1px solid #2d2d44;
+  font-size: 13px;
+  color: #c0c0e0;
+}
+.hud-right {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  padding: 4px 10px;
+  background: rgba(13, 13, 20, 0.85);
+  border: 1px solid #2d2d44;
+  font-size: 13px;
+  color: #c0c0e0;
+  display: flex;
+  gap: 14px;
+}
+.hud-bottom-right {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  pointer-events: auto;
+  display: flex;
+  gap: 6px;
+}
+
+/* --- Level Clear screen --- */
+#clearScreen {
+  background: rgba(13, 13, 20, 0.92);
+  gap: 14px;
+}
+#clearScreen h2 {
+  font-size: 36px;
+  color: #f6ad55;
+  text-shadow: 0 0 14px rgba(246, 173, 85, 0.6);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.clear-stats {
+  text-align: center;
+  color: #c0c0e0;
+  margin-bottom: 16px;
+}
+.clear-stats p {
+  margin: 6px 0;
+  font-size: 16px;
+}
+
+/* --- Editor --- */
+#editorUI {
+  background: rgba(13, 13, 20, 0.7);
+}
+#editorUI.active {
+  display: flex;
+  flex-direction: column;
+}
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: rgba(13, 13, 20, 0.95);
+  border-bottom: 1px solid #2d2d44;
+  flex-wrap: wrap;
+  pointer-events: auto;
+}
+.editor-toolbar label {
+  font-size: 11px;
+  color: #a0a0c0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.editor-toolbar input[type="text"] {
+  background: #1a1a28;
+  border: 1px solid #3d3d5a;
+  color: #e6e6f0;
+  font-family: 'Courier New', monospace;
+  padding: 3px 6px;
+  font-size: 11px;
+  width: 110px;
+}
+.toolbar-sep {
+  display: inline-block;
+  width: 1px;
+  background: #2d2d44;
+  height: 20px;
+  margin: 0 4px;
+}
+.editor-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  pointer-events: none;
+}
+.editor-sidebar {
+  width: 180px;
+  background: rgba(13, 13, 20, 0.95);
+  border-right: 1px solid #2d2d44;
+  padding: 8px;
+  overflow-y: auto;
+  pointer-events: auto;
+}
+.palette-title {
+  font-size: 11px;
+  color: #7c6af7;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 6px 0 4px;
+  border-bottom: 1px solid #2d2d44;
+  padding-bottom: 2px;
+}
+.palette, .tools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.palette-item, .tool-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  background: #1a1a28;
+  border: 1px solid #2d2d44;
+  color: #c0c0e0;
+  font-size: 10px;
+  cursor: pointer;
+  padding: 2px;
+  user-select: none;
+}
+.palette-item .swatch {
+  width: 20px;
+  height: 20px;
+  margin-bottom: 2px;
+}
+.palette-item.selected, .tool-item.selected {
+  border-color: #7c6af7;
+  box-shadow: inset 0 0 0 1px #7c6af7;
+  background: #2a2540;
+}
+.props {
+  background: #1a1a28;
+  border: 1px solid #2d2d44;
+  padding: 6px;
+  font-size: 11px;
+  min-height: 60px;
+}
+.props label {
+  display: block;
+  margin: 3px 0;
+  color: #a0a0c0;
+}
+.props input, .props select {
+  background: #0d0d14;
+  border: 1px solid #3d3d5a;
+  color: #e6e6f0;
+  font-family: 'Courier New', monospace;
+  padding: 2px 4px;
+  font-size: 11px;
+  width: 80px;
+}
+.props button {
+  margin-top: 6px;
+}
+.shortcuts {
+  font-size: 10px;
+  line-height: 1.6;
+}
+.muted {
+  color: #6b6b8a;
+}
+
+/* --- Browse screen --- */
+#browseScreen {
+  background: rgba(13, 13, 20, 0.95);
+  padding: 16px;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+}
+.browse-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.browse-header h2 {
+  font-size: 22px;
+  color: #7c6af7;
+  letter-spacing: 2px;
+}
+.browse-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  flex: 1;
+}
+.browse-card {
+  background: #1a1a28;
+  border: 1px solid #2d2d44;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.browse-card .info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.browse-card .name {
+  font-size: 14px;
+  color: #ffffff;
+}
+.browse-card .meta {
+  font-size: 11px;
+  color: #7b7b98;
+}
+.browse-card .actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* Remove button styling when inactive screens are hidden */
+.screen:not(.active) { display: none !important; }
